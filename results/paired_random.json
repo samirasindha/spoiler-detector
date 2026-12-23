@@ -1,0 +1,72 @@
+{
+  "split": "random",
+  "n_reviews": 12019,
+  "comparisons": [
+    {
+      "A": "svm",
+      "B": "han",
+      "auc": {
+        "diff": -0.1156,
+        "ci": [
+          -0.1277,
+          -0.1035
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.0959,
+        "ci": [
+          -0.1088,
+          -0.0816
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      }
+    },
+    {
+      "A": "svm",
+      "B": "minilm",
+      "auc": {
+        "diff": -0.0909,
+        "ci": [
+          -0.1044,
+          -0.0747
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.1134,
+        "ci": [
+          -0.13,
+          -0.0974
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      }
+    },
+    {
+      "A": "han",
+      "B": "minilm",
+      "auc": {
+        "diff": 0.0246,
+        "ci": [
+          0.0073,
+          0.0414
+        ],
+        "share_A_better": 0.999,
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.0175,
+        "ci": [
+          -0.0305,
+          -0.0059
+        ],
+        "share_A_better": 0.002,
+        "verdict": "clear"
+      }
+    }
+  ]
+}

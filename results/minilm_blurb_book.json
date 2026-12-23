@@ -1,0 +1,34 @@
+{
+  "model": "minilm_blurb_book",
+  "split": "split_book",
+  "context": "blurb",
+  "best_epoch": 1,
+  "dev": {
+    "split_part": "dev",
+    "auc": 0.8423,
+    "auc_ci": [
+      0.82,
+      0.8616
+    ],
+    "auc_d": 0.8612,
+    "auc_d_ci": [
+      0.8426,
+      0.8789
+    ],
+    "auc_d_reviews": 323
+  },
+  "test": {
+    "split_part": "test",
+    "auc": 0.8086,
+    "auc_ci": [
+      0.7867,
+      0.8287
+    ],
+    "auc_d": 0.8727,
+    "auc_d_ci": [
+      0.8627,
+      0.8823
+    ],
+    "auc_d_reviews": 1053
+  }
+}

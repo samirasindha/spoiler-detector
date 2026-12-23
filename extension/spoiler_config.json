@@ -1,0 +1,533 @@
+{
+ "model": "spoiler-minilm",
+ "source": "models/minilm_neighbors_book",
+ "input": "neighbors",
+ "max_length": 128,
+ "default_catch": 70,
+ "dev": {
+  "reviews": 4395,
+  "sentences": 55188,
+  "spoilers": 2159,
+  "auc": 0.8312
+ },
+ "parity": {
+  "max_abs_logit_gap_fp32_onnx": 7e-06,
+  "torch_logit_range": [
+   -5.866,
+   3.911
+  ],
+  "reviews": 200,
+  "sentences": 2513,
+  "max_abs_logit_gap": 1.4842,
+  "spearman": 0.9876,
+  "auc_torch": 0.8444,
+  "auc_onnx_int8": 0.8392
+ },
+ "slider": [
+  {
+   "catch": 0,
+   "cutoff": 1.0,
+   "normal_blurred": 0.0
+  },
+  {
+   "catch": 1,
+   "cutoff": 0.977403,
+   "normal_blurred": 0.0002
+  },
+  {
+   "catch": 2,
+   "cutoff": 0.963376,
+   "normal_blurred": 0.0007
+  },
+  {
+   "catch": 3,
+   "cutoff": 0.950176,
+   "normal_blurred": 0.001
+  },
+  {
+   "catch": 4,
+   "cutoff": 0.930696,
+   "normal_blurred": 0.0015
+  },
+  {
+   "catch": 5,
+   "cutoff": 0.912885,
+   "normal_blurred": 0.0023
+  },
+  {
+   "catch": 6,
+   "cutoff": 0.897531,
+   "normal_blurred": 0.0027
+  },
+  {
+   "catch": 7,
+   "cutoff": 0.872275,
+   "normal_blurred": 0.0035
+  },
+  {
+   "catch": 8,
+   "cutoff": 0.853405,
+   "normal_blurred": 0.0045
+  },
+  {
+   "catch": 9,
+   "cutoff": 0.841618,
+   "normal_blurred": 0.005
+  },
+  {
+   "catch": 10,
+   "cutoff": 0.82544,
+   "normal_blurred": 0.0058
+  },
+  {
+   "catch": 11,
+   "cutoff": 0.804964,
+   "normal_blurred": 0.007
+  },
+  {
+   "catch": 12,
+   "cutoff": 0.780116,
+   "normal_blurred": 0.0086
+  },
+  {
+   "catch": 13,
+   "cutoff": 0.768593,
+   "normal_blurred": 0.0094
+  },
+  {
+   "catch": 14,
+   "cutoff": 0.753591,
+   "normal_blurred": 0.0106
+  },
+  {
+   "catch": 15,
+   "cutoff": 0.740139,
+   "normal_blurred": 0.0117
+  },
+  {
+   "catch": 16,
+   "cutoff": 0.72208,
+   "normal_blurred": 0.0129
+  },
+  {
+   "catch": 17,
+   "cutoff": 0.708158,
+   "normal_blurred": 0.0137
+  },
+  {
+   "catch": 18,
+   "cutoff": 0.693832,
+   "normal_blurred": 0.0149
+  },
+  {
+   "catch": 19,
+   "cutoff": 0.680296,
+   "normal_blurred": 0.016
+  },
+  {
+   "catch": 20,
+   "cutoff": 0.660055,
+   "normal_blurred": 0.0178
+  },
+  {
+   "catch": 21,
+   "cutoff": 0.648076,
+   "normal_blurred": 0.0185
+  },
+  {
+   "catch": 22,
+   "cutoff": 0.631441,
+   "normal_blurred": 0.0201
+  },
+  {
+   "catch": 23,
+   "cutoff": 0.611093,
+   "normal_blurred": 0.0224
+  },
+  {
+   "catch": 24,
+   "cutoff": 0.595029,
+   "normal_blurred": 0.0239
+  },
+  {
+   "catch": 25,
+   "cutoff": 0.583365,
+   "normal_blurred": 0.0247
+  },
+  {
+   "catch": 26,
+   "cutoff": 0.565508,
+   "normal_blurred": 0.0264
+  },
+  {
+   "catch": 27,
+   "cutoff": 0.540467,
+   "normal_blurred": 0.029
+  },
+  {
+   "catch": 28,
+   "cutoff": 0.521271,
+   "normal_blurred": 0.0311
+  },
+  {
+   "catch": 29,
+   "cutoff": 0.507601,
+   "normal_blurred": 0.0328
+  },
+  {
+   "catch": 30,
+   "cutoff": 0.489132,
+   "normal_blurred": 0.035
+  },
+  {
+   "catch": 31,
+   "cutoff": 0.477128,
+   "normal_blurred": 0.0363
+  },
+  {
+   "catch": 32,
+   "cutoff": 0.458572,
+   "normal_blurred": 0.0387
+  },
+  {
+   "catch": 33,
+   "cutoff": 0.440706,
+   "normal_blurred": 0.0409
+  },
+  {
+   "catch": 34,
+   "cutoff": 0.424595,
+   "normal_blurred": 0.0432
+  },
+  {
+   "catch": 35,
+   "cutoff": 0.405608,
+   "normal_blurred": 0.046
+  },
+  {
+   "catch": 36,
+   "cutoff": 0.391933,
+   "normal_blurred": 0.0481
+  },
+  {
+   "catch": 37,
+   "cutoff": 0.373733,
+   "normal_blurred": 0.0511
+  },
+  {
+   "catch": 38,
+   "cutoff": 0.363632,
+   "normal_blurred": 0.0527
+  },
+  {
+   "catch": 39,
+   "cutoff": 0.339209,
+   "normal_blurred": 0.0576
+  },
+  {
+   "catch": 40,
+   "cutoff": 0.321291,
+   "normal_blurred": 0.061
+  },
+  {
+   "catch": 41,
+   "cutoff": 0.309106,
+   "normal_blurred": 0.0635
+  },
+  {
+   "catch": 42,
+   "cutoff": 0.292948,
+   "normal_blurred": 0.0671
+  },
+  {
+   "catch": 43,
+   "cutoff": 0.281119,
+   "normal_blurred": 0.0699
+  },
+  {
+   "catch": 44,
+   "cutoff": 0.271134,
+   "normal_blurred": 0.0723
+  },
+  {
+   "catch": 45,
+   "cutoff": 0.25406,
+   "normal_blurred": 0.0768
+  },
+  {
+   "catch": 46,
+   "cutoff": 0.238628,
+   "normal_blurred": 0.0817
+  },
+  {
+   "catch": 47,
+   "cutoff": 0.22729,
+   "normal_blurred": 0.0854
+  },
+  {
+   "catch": 48,
+   "cutoff": 0.216055,
+   "normal_blurred": 0.089
+  },
+  {
+   "catch": 49,
+   "cutoff": 0.207435,
+   "normal_blurred": 0.0917
+  },
+  {
+   "catch": 50,
+   "cutoff": 0.193126,
+   "normal_blurred": 0.0966
+  },
+  {
+   "catch": 51,
+   "cutoff": 0.182749,
+   "normal_blurred": 0.1011
+  },
+  {
+   "catch": 52,
+   "cutoff": 0.173273,
+   "normal_blurred": 0.1051
+  },
+  {
+   "catch": 53,
+   "cutoff": 0.160914,
+   "normal_blurred": 0.1113
+  },
+  {
+   "catch": 54,
+   "cutoff": 0.154797,
+   "normal_blurred": 0.1139
+  },
+  {
+   "catch": 55,
+   "cutoff": 0.148403,
+   "normal_blurred": 0.1174
+  },
+  {
+   "catch": 56,
+   "cutoff": 0.141939,
+   "normal_blurred": 0.1213
+  },
+  {
+   "catch": 57,
+   "cutoff": 0.132429,
+   "normal_blurred": 0.1272
+  },
+  {
+   "catch": 58,
+   "cutoff": 0.125798,
+   "normal_blurred": 0.1316
+  },
+  {
+   "catch": 59,
+   "cutoff": 0.11953,
+   "normal_blurred": 0.1365
+  },
+  {
+   "catch": 60,
+   "cutoff": 0.112397,
+   "normal_blurred": 0.143
+  },
+  {
+   "catch": 61,
+   "cutoff": 0.10619,
+   "normal_blurred": 0.1489
+  },
+  {
+   "catch": 62,
+   "cutoff": 0.100612,
+   "normal_blurred": 0.1535
+  },
+  {
+   "catch": 63,
+   "cutoff": 0.095104,
+   "normal_blurred": 0.1593
+  },
+  {
+   "catch": 64,
+   "cutoff": 0.090609,
+   "normal_blurred": 0.1641
+  },
+  {
+   "catch": 65,
+   "cutoff": 0.083703,
+   "normal_blurred": 0.1732
+  },
+  {
+   "catch": 66,
+   "cutoff": 0.078524,
+   "normal_blurred": 0.1801
+  },
+  {
+   "catch": 67,
+   "cutoff": 0.072585,
+   "normal_blurred": 0.1892
+  },
+  {
+   "catch": 68,
+   "cutoff": 0.069197,
+   "normal_blurred": 0.195
+  },
+  {
+   "catch": 69,
+   "cutoff": 0.066614,
+   "normal_blurred": 0.2001
+  },
+  {
+   "catch": 70,
+   "cutoff": 0.062989,
+   "normal_blurred": 0.2065
+  },
+  {
+   "catch": 71,
+   "cutoff": 0.059828,
+   "normal_blurred": 0.2121
+  },
+  {
+   "catch": 72,
+   "cutoff": 0.055864,
+   "normal_blurred": 0.2211
+  },
+  {
+   "catch": 73,
+   "cutoff": 0.05403,
+   "normal_blurred": 0.2267
+  },
+  {
+   "catch": 74,
+   "cutoff": 0.051161,
+   "normal_blurred": 0.2348
+  },
+  {
+   "catch": 75,
+   "cutoff": 0.047219,
+   "normal_blurred": 0.2475
+  },
+  {
+   "catch": 76,
+   "cutoff": 0.044924,
+   "normal_blurred": 0.2553
+  },
+  {
+   "catch": 77,
+   "cutoff": 0.041544,
+   "normal_blurred": 0.2665
+  },
+  {
+   "catch": 78,
+   "cutoff": 0.039052,
+   "normal_blurred": 0.2764
+  },
+  {
+   "catch": 79,
+   "cutoff": 0.036856,
+   "normal_blurred": 0.2856
+  },
+  {
+   "catch": 80,
+   "cutoff": 0.034085,
+   "normal_blurred": 0.2989
+  },
+  {
+   "catch": 81,
+   "cutoff": 0.031518,
+   "normal_blurred": 0.3122
+  },
+  {
+   "catch": 82,
+   "cutoff": 0.029208,
+   "normal_blurred": 0.3252
+  },
+  {
+   "catch": 83,
+   "cutoff": 0.027053,
+   "normal_blurred": 0.3375
+  },
+  {
+   "catch": 84,
+   "cutoff": 0.024613,
+   "normal_blurred": 0.3544
+  },
+  {
+   "catch": 85,
+   "cutoff": 0.022977,
+   "normal_blurred": 0.3663
+  },
+  {
+   "catch": 86,
+   "cutoff": 0.02092,
+   "normal_blurred": 0.3837
+  },
+  {
+   "catch": 87,
+   "cutoff": 0.019688,
+   "normal_blurred": 0.3949
+  },
+  {
+   "catch": 88,
+   "cutoff": 0.018363,
+   "normal_blurred": 0.4091
+  },
+  {
+   "catch": 89,
+   "cutoff": 0.016528,
+   "normal_blurred": 0.4287
+  },
+  {
+   "catch": 90,
+   "cutoff": 0.014835,
+   "normal_blurred": 0.451
+  },
+  {
+   "catch": 91,
+   "cutoff": 0.013491,
+   "normal_blurred": 0.4711
+  },
+  {
+   "catch": 92,
+   "cutoff": 0.012203,
+   "normal_blurred": 0.4913
+  },
+  {
+   "catch": 93,
+   "cutoff": 0.010711,
+   "normal_blurred": 0.5193
+  },
+  {
+   "catch": 94,
+   "cutoff": 0.009257,
+   "normal_blurred": 0.5522
+  },
+  {
+   "catch": 95,
+   "cutoff": 0.007968,
+   "normal_blurred": 0.5865
+  },
+  {
+   "catch": 96,
+   "cutoff": 0.006373,
+   "normal_blurred": 0.6427
+  },
+  {
+   "catch": 97,
+   "cutoff": 0.00543,
+   "normal_blurred": 0.687
+  },
+  {
+   "catch": 98,
+   "cutoff": 0.004734,
+   "normal_blurred": 0.7278
+  },
+  {
+   "catch": 99,
+   "cutoff": 0.004034,
+   "normal_blurred": 0.78
+  },
+  {
+   "catch": 100,
+   "cutoff": 0.002884,
+   "normal_blurred": 0.9967
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+data/
+.venv/
+models/
+__pycache__/
+.DS_Store
+extension/lib/
+.jstools/
+tools/reference.json
+results/scores/
+results/llm_cache_*.jsonl
+results/llm_dryrun.json

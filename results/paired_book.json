@@ -1,0 +1,72 @@
+{
+  "split": "book",
+  "n_reviews": 15446,
+  "comparisons": [
+    {
+      "A": "svm",
+      "B": "han",
+      "auc": {
+        "diff": -0.1118,
+        "ci": [
+          -0.1222,
+          -0.1002
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.0807,
+        "ci": [
+          -0.0918,
+          -0.0684
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      }
+    },
+    {
+      "A": "svm",
+      "B": "minilm",
+      "auc": {
+        "diff": -0.1066,
+        "ci": [
+          -0.1173,
+          -0.0945
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.1054,
+        "ci": [
+          -0.1184,
+          -0.092
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      }
+    },
+    {
+      "A": "han",
+      "B": "minilm",
+      "auc": {
+        "diff": 0.0052,
+        "ci": [
+          -0.0084,
+          0.0207
+        ],
+        "share_A_better": 0.764,
+        "verdict": "not clear"
+      },
+      "auc_d": {
+        "diff": -0.0246,
+        "ci": [
+          -0.0362,
+          -0.0121
+        ],
+        "share_A_better": 0.0,
+        "verdict": "clear"
+      }
+    }
+  ]
+}

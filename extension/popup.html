@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Spoiler Detector</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; width: 270px; margin: 14px; color: #222; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  input[type=range] { width: 100%; }
+  .row { display: flex; justify-content: space-between; font-size: 12px; color: #666; }
+  #stats { margin-top: 8px; font-size: 13px; }
+  .note { margin-top: 10px; font-size: 11px; color: #777; }
+  a { color: #2a5db0; }
+</style></head>
+<body>
+  <h1>Spoiler Detector</h1>
+  <label><input type="checkbox" id="enabled"> Blur likely spoilers</label>
+  <input type="range" id="catch" min="0" max="100" step="5">
+  <div class="row"><span>Fewer blurs</span><span>Catch more spoilers</span></div>
+  <div id="stats"></div>
+  <div class="note">Runs on your computer. Numbers come from the model's dev set (books it never trained on).
+    <a href="demo.html" target="_blank">Open the demo page</a></div>
+  <script src="popup.js"></script>
+</body></html>

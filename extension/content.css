@@ -1,0 +1,21 @@
+.sd-pending { filter: blur(4px); transition: filter 0.2s; }
+.sd-sentence.sd-spoiler {
+  filter: blur(5px);
+  cursor: pointer;
+  background: rgba(120, 120, 120, 0.12);
+  border-radius: 3px;
+  transition: filter 0.15s;
+}
+.sd-sentence.sd-spoiler:hover { filter: blur(3px); }
+.sd-badge {
+  display: block;
+  font: 600 12px/1.4 system-ui, sans-serif;
+  color: #6b4e16;
+  background: #fff4d6;
+  border: 1px solid #f0d58a;
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin: 0 0 6px;
+  width: fit-content;
+}
+.sd-badge[hidden] { display: none; }

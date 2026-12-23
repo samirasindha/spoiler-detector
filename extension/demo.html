@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spoiler Detector demo</title>
+<link rel="stylesheet" href="content.css">
+<style>
+  body { font: 16px/1.6 Georgia, serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; background: #fbfaf7; }
+  h1 { font: 700 24px system-ui, sans-serif; margin-bottom: 4px; }
+  .sub { font: 14px system-ui, sans-serif; color: #666; margin-bottom: 28px; }
+  .review { background: #fff; border: 1px solid #e6e1d6; border-radius: 10px; padding: 16px 20px; margin: 0 0 18px; }
+  .book { font: 600 14px system-ui, sans-serif; color: #5a4a2a; margin-bottom: 8px; }
+</style></head>
+<body>
+  <h1>Spoiler Detector demo</h1>
+  <div class="sub">Sample reviews of public-domain novels, written for this demo. Use the extension's
+    toolbar button to change the sensitivity. Click a blurred sentence to read it.</div>
+
+  <div class="review"><div class="book">Frankenstein (Mary Shelley)</div>
+  <div data-spoiler-review>I picked this up expecting a monster story and got something much sadder. The writing is dense but beautiful, especially the letters at the start.
+  Victor is honestly hard to like. By the end, the creature kills Elizabeth on her wedding night, and Victor dies chasing him across the Arctic ice. I still think about the last pages.</div></div>
+
+  <div class="review"><div class="book">Pride and Prejudice (Jane Austen)</div>
+  <div data-spoiler-review>Funny, sharp, and much easier to read than I feared. The dialogue is the best part.
+  Lydia runs off with Wickham, and it turns out Darcy secretly paid to fix the whole mess. Elizabeth finally accepts his second proposal. Four stars, would reread.</div></div>
+
+  <div class="review"><div class="book">The Hound of the Baskervilles (Arthur Conan Doyle)</div>
+  <div data-spoiler-review>A great atmospheric mystery with the moor as a character of its own. Watson gets more to do here than usual, which I loved.
+  The villain is Stapleton, the friendly naturalist neighbor, who painted his dog with phosphorus to make it glow. He drowns in the Grimpen Mire at the end.</div></div>
+
+  <div class="review"><div class="book">Little Women (Louisa May Alcott)</div>
+  <div data-spoiler-review>Cozy and warm, perfect for winter. Each sister feels like a real person and the chapters are short.
+  I cried when Beth dies, and I was surprised that Jo turns Laurie down and he ends up marrying Amy instead.</div></div>
+
+  <script src="content.js"></script>
+</body></html>

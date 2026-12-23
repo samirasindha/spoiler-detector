@@ -1,0 +1,33 @@
+{
+  "model": "svm_counts",
+  "split": "split_random",
+  "C": 0.01,
+  "dev": {
+    "split_part": "dev",
+    "auc": 0.7343,
+    "auc_ci": [
+      0.718,
+      0.7507
+    ],
+    "auc_d": 0.7537,
+    "auc_d_ci": [
+      0.7342,
+      0.7729
+    ],
+    "auc_d_reviews": 407
+  },
+  "test": {
+    "split_part": "test",
+    "auc": 0.7411,
+    "auc_ci": [
+      0.7284,
+      0.7529
+    ],
+    "auc_d": 0.7413,
+    "auc_d_ci": [
+      0.7244,
+      0.757
+    ],
+    "auc_d_reviews": 784
+  }
+}

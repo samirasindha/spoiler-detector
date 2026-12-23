@@ -1,0 +1,692 @@
+{
+  "split": "book",
+  "min_books": 15,
+  "genres": {
+    "fantasy, paranormal": {
+      "books": 91,
+      "reviews": 7983,
+      "spoiler_rate": 0.0335,
+      "few_books": false,
+      "svm": {
+        "auc": 0.7261,
+        "auc_ci": [
+          0.7028,
+          0.7395
+        ],
+        "auc_d": 0.7659,
+        "auc_d_ci": [
+          0.7411,
+          0.7814
+        ]
+      },
+      "han": {
+        "auc": 0.8272,
+        "auc_ci": [
+          0.8066,
+          0.8432
+        ],
+        "auc_d": 0.8402,
+        "auc_d_ci": [
+          0.8182,
+          0.8571
+        ]
+      },
+      "minilm": {
+        "auc": 0.8277,
+        "auc_ci": [
+          0.8079,
+          0.8437
+        ],
+        "auc_d": 0.8632,
+        "auc_d_ci": [
+          0.845,
+          0.8774
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.8182,
+        "auc_ci": [
+          0.7947,
+          0.8441
+        ],
+        "auc_d": 0.8783,
+        "auc_d_ci": [
+          0.8646,
+          0.8885
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.8189,
+        "auc_ci": [
+          0.7952,
+          0.8395
+        ],
+        "auc_d": 0.8732,
+        "auc_d_ci": [
+          0.8512,
+          0.8859
+        ]
+      }
+    },
+    "romance": {
+      "books": 57,
+      "reviews": 2968,
+      "spoiler_rate": 0.0226,
+      "few_books": false,
+      "svm": {
+        "auc": 0.7337,
+        "auc_ci": [
+          0.7055,
+          0.7608
+        ],
+        "auc_d": 0.7543,
+        "auc_d_ci": [
+          0.702,
+          0.7881
+        ]
+      },
+      "han": {
+        "auc": 0.8574,
+        "auc_ci": [
+          0.8269,
+          0.8869
+        ],
+        "auc_d": 0.8165,
+        "auc_d_ci": [
+          0.775,
+          0.8473
+        ]
+      },
+      "minilm": {
+        "auc": 0.838,
+        "auc_ci": [
+          0.8045,
+          0.8751
+        ],
+        "auc_d": 0.8491,
+        "auc_d_ci": [
+          0.8135,
+          0.874
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.8113,
+        "auc_ci": [
+          0.7619,
+          0.8611
+        ],
+        "auc_d": 0.8571,
+        "auc_d_ci": [
+          0.8301,
+          0.8804
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.8237,
+        "auc_ci": [
+          0.7817,
+          0.8683
+        ],
+        "auc_d": 0.8476,
+        "auc_d_ci": [
+          0.8147,
+          0.8747
+        ]
+      }
+    },
+    "young-adult": {
+      "books": 27,
+      "reviews": 2233,
+      "spoiler_rate": 0.033,
+      "few_books": false,
+      "svm": {
+        "auc": 0.6935,
+        "auc_ci": [
+          0.6751,
+          0.7372
+        ],
+        "auc_d": 0.745,
+        "auc_d_ci": [
+          0.7203,
+          0.7773
+        ]
+      },
+      "han": {
+        "auc": 0.8077,
+        "auc_ci": [
+          0.7832,
+          0.8636
+        ],
+        "auc_d": 0.845,
+        "auc_d_ci": [
+          0.8201,
+          0.8667
+        ]
+      },
+      "minilm": {
+        "auc": 0.8082,
+        "auc_ci": [
+          0.7891,
+          0.8476
+        ],
+        "auc_d": 0.857,
+        "auc_d_ci": [
+          0.8279,
+          0.8803
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.8099,
+        "auc_ci": [
+          0.7854,
+          0.8661
+        ],
+        "auc_d": 0.8722,
+        "auc_d_ci": [
+          0.852,
+          0.8892
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.8153,
+        "auc_ci": [
+          0.796,
+          0.8532
+        ],
+        "auc_d": 0.8678,
+        "auc_d_ci": [
+          0.839,
+          0.8825
+        ]
+      }
+    },
+    "mystery, thriller, crime": {
+      "books": 21,
+      "reviews": 1002,
+      "spoiler_rate": 0.023,
+      "few_books": false,
+      "svm": {
+        "auc": 0.6739,
+        "auc_ci": [
+          0.6298,
+          0.7376
+        ],
+        "auc_d": 0.7099,
+        "auc_d_ci": [
+          0.6431,
+          0.7737
+        ]
+      },
+      "han": {
+        "auc": 0.8124,
+        "auc_ci": [
+          0.7659,
+          0.8771
+        ],
+        "auc_d": 0.8268,
+        "auc_d_ci": [
+          0.7818,
+          0.8649
+        ]
+      },
+      "minilm": {
+        "auc": 0.8472,
+        "auc_ci": [
+          0.8181,
+          0.8896
+        ],
+        "auc_d": 0.8515,
+        "auc_d_ci": [
+          0.8075,
+          0.891
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.816,
+        "auc_ci": [
+          0.7879,
+          0.8659
+        ],
+        "auc_d": 0.8622,
+        "auc_d_ci": [
+          0.8241,
+          0.8955
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.8291,
+        "auc_ci": [
+          0.791,
+          0.8696
+        ],
+        "auc_d": 0.8399,
+        "auc_d_ci": [
+          0.7855,
+          0.8797
+        ]
+      }
+    },
+    "history, historical fiction, biography": {
+      "books": 14,
+      "reviews": 641,
+      "spoiler_rate": 0.034,
+      "few_books": true,
+      "svm": {
+        "auc": 0.7068,
+        "auc_ci": [
+          0.6282,
+          0.7501
+        ],
+        "auc_d": 0.7541,
+        "auc_d_ci": [
+          0.6812,
+          0.8194
+        ]
+      },
+      "han": {
+        "auc": 0.8129,
+        "auc_ci": [
+          0.6581,
+          0.8889
+        ],
+        "auc_d": 0.8337,
+        "auc_d_ci": [
+          0.7632,
+          0.8924
+        ]
+      },
+      "minilm": {
+        "auc": 0.726,
+        "auc_ci": [
+          0.6539,
+          0.8169
+        ],
+        "auc_d": 0.8813,
+        "auc_d_ci": [
+          0.7809,
+          0.9441
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.7465,
+        "auc_ci": [
+          0.6777,
+          0.8406
+        ],
+        "auc_d": 0.8864,
+        "auc_d_ci": [
+          0.8123,
+          0.9374
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.7265,
+        "auc_ci": [
+          0.6471,
+          0.8367
+        ],
+        "auc_d": 0.8891,
+        "auc_d_ci": [
+          0.8093,
+          0.9417
+        ]
+      }
+    },
+    "non-fiction": {
+      "books": 3,
+      "reviews": 272,
+      "spoiler_rate": 0.026,
+      "few_books": true,
+      "svm": {
+        "auc": 0.6757,
+        "auc_ci": [
+          0.6671,
+          0.8031
+        ],
+        "auc_d": 0.5267,
+        "auc_d_ci": [
+          0.4449,
+          0.7143
+        ]
+      },
+      "han": {
+        "auc": 0.9146,
+        "auc_ci": [
+          0.8109,
+          0.9553
+        ],
+        "auc_d": 0.8819,
+        "auc_d_ci": [
+          0.8228,
+          1.0
+        ]
+      },
+      "minilm": {
+        "auc": 0.9289,
+        "auc_ci": [
+          0.7638,
+          0.9447
+        ],
+        "auc_d": 0.8709,
+        "auc_d_ci": [
+          0.8421,
+          1.0
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.8926,
+        "auc_ci": [
+          0.685,
+          0.9268
+        ],
+        "auc_d": 0.9306,
+        "auc_d_ci": [
+          0.8959,
+          1.0
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.8443,
+        "auc_ci": [
+          0.6614,
+          0.9061
+        ],
+        "auc_d": 0.8118,
+        "auc_d_ci": [
+          0.7143,
+          1.0
+        ]
+      }
+    },
+    "comics, graphic": {
+      "books": 7,
+      "reviews": 244,
+      "spoiler_rate": 0.0208,
+      "few_books": true,
+      "svm": {
+        "auc": 0.7367,
+        "auc_ci": [
+          0.6601,
+          0.8191
+        ],
+        "auc_d": 0.7225,
+        "auc_d_ci": [
+          0.6468,
+          0.7975
+        ]
+      },
+      "han": {
+        "auc": 0.8523,
+        "auc_ci": [
+          0.7754,
+          0.9305
+        ],
+        "auc_d": 0.8135,
+        "auc_d_ci": [
+          0.7377,
+          0.9034
+        ]
+      },
+      "minilm": {
+        "auc": 0.8819,
+        "auc_ci": [
+          0.8404,
+          0.941
+        ],
+        "auc_d": 0.8763,
+        "auc_d_ci": [
+          0.8479,
+          0.9128
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.886,
+        "auc_ci": [
+          0.8423,
+          0.9416
+        ],
+        "auc_d": 0.8814,
+        "auc_d_ci": [
+          0.8304,
+          0.9315
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.8931,
+        "auc_ci": [
+          0.8468,
+          0.9433
+        ],
+        "auc_d": 0.8447,
+        "auc_d_ci": [
+          0.7424,
+          0.9207
+        ]
+      }
+    },
+    "children": {
+      "books": 3,
+      "reviews": 92,
+      "spoiler_rate": 0.0228,
+      "few_books": true,
+      "svm": {
+        "auc": 0.7239,
+        "auc_ci": [
+          0.1727,
+          0.7995
+        ],
+        "auc_d": 0.5144,
+        "auc_d_ci": [
+          0.2222,
+          0.7955
+        ]
+      },
+      "han": {
+        "auc": 0.8925,
+        "auc_ci": [
+          0.1406,
+          0.9543
+        ],
+        "auc_d": 0.6844,
+        "auc_d_ci": [
+          0.3333,
+          0.9409
+        ]
+      },
+      "minilm": {
+        "auc": 0.9261,
+        "auc_ci": [
+          0.3454,
+          0.9682
+        ],
+        "auc_d": 0.6903,
+        "auc_d_ci": [
+          0.3333,
+          0.9364
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.9178,
+        "auc_ci": [
+          0.2209,
+          0.9658
+        ],
+        "auc_d": 0.7176,
+        "auc_d_ci": [
+          0.3333,
+          0.9206
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.9019,
+        "auc_ci": [
+          0.1847,
+          0.9516
+        ],
+        "auc_d": 0.7016,
+        "auc_d_ci": [
+          0.3333,
+          0.8886
+        ]
+      }
+    },
+    "poetry": {
+      "books": 1,
+      "reviews": 11,
+      "spoiler_rate": 0.2411,
+      "few_books": true,
+      "svm": {
+        "auc": 0.6321,
+        "auc_ci": [
+          0.6321,
+          0.6321
+        ],
+        "auc_d": 0.6865,
+        "auc_d_ci": [
+          0.6865,
+          0.6865
+        ]
+      },
+      "han": {
+        "auc": 0.7496,
+        "auc_ci": [
+          0.7496,
+          0.7496
+        ],
+        "auc_d": 0.543,
+        "auc_d_ci": [
+          0.543,
+          0.543
+        ]
+      },
+      "minilm": {
+        "auc": 0.5314,
+        "auc_ci": [
+          0.5314,
+          0.5314
+        ],
+        "auc_d": 0.8525,
+        "auc_d_ci": [
+          0.8525,
+          0.8525
+        ]
+      },
+      "minilm_blurb": {
+        "auc": 0.3166,
+        "auc_ci": [
+          0.3166,
+          0.3166
+        ],
+        "auc_d": 0.6066,
+        "auc_d_ci": [
+          0.6066,
+          0.6066
+        ]
+      },
+      "minilm_blurb_shuffled": {
+        "auc": 0.3832,
+        "auc_ci": [
+          0.3832,
+          0.3832
+        ],
+        "auc_d": 0.6947,
+        "auc_d_ci": [
+          0.6947,
+          0.6947
+        ]
+      }
+    }
+  },
+  "mystery_minus_romance": {
+    "svm": {
+      "auc": {
+        "diff": -0.0598,
+        "ci": [
+          -0.1114,
+          0.009
+        ],
+        "verdict": "not clear"
+      },
+      "auc_d": {
+        "diff": -0.0444,
+        "ci": [
+          -0.1195,
+          0.0401
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "han": {
+      "auc": {
+        "diff": -0.045,
+        "ci": [
+          -0.0948,
+          0.0224
+        ],
+        "verdict": "not clear"
+      },
+      "auc_d": {
+        "diff": 0.0103,
+        "ci": [
+          -0.0437,
+          0.0664
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "minilm": {
+      "auc": {
+        "diff": 0.0092,
+        "ci": [
+          -0.037,
+          0.0619
+        ],
+        "verdict": "not clear"
+      },
+      "auc_d": {
+        "diff": 0.0024,
+        "ci": [
+          -0.0508,
+          0.0556
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "minilm_blurb": {
+      "auc": {
+        "diff": 0.0047,
+        "ci": [
+          -0.0492,
+          0.0765
+        ],
+        "verdict": "not clear"
+      },
+      "auc_d": {
+        "diff": 0.0051,
+        "ci": [
+          -0.0412,
+          0.0485
+        ],
+        "verdict": "not clear"
+      }
+    },
+    "minilm_blurb_shuffled": {
+      "auc": {
+        "diff": 0.0054,
+        "ci": [
+          -0.0536,
+          0.0662
+        ],
+        "verdict": "not clear"
+      },
+      "auc_d": {
+        "diff": -0.0077,
+        "ci": [
+          -0.0703,
+          0.048
+        ],
+        "verdict": "not clear"
+      }
+    }
+  }
+}
