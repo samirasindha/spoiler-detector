@@ -1,0 +1,134 @@
+{
+  "model": "qwen3-4b",
+  "n_reviews": 300,
+  "n_sentences": 5460,
+  "failed": [],
+  "metrics": {
+    "llm": {
+      "auc": 0.5362,
+      "auc_d": 0.5587
+    },
+    "svm": {
+      "auc": 0.7157,
+      "auc_d": 0.7493
+    },
+    "han": {
+      "auc": 0.8228,
+      "auc_d": 0.8336
+    },
+    "minilm": {
+      "auc": 0.7867,
+      "auc_d": 0.8343
+    },
+    "minilm_blurb": {
+      "auc": 0.7769,
+      "auc_d": 0.8578
+    },
+    "minilm_blurb_shuffled": {
+      "auc": 0.7518,
+      "auc_d": 0.8378
+    }
+  },
+  "llm_minus": {
+    "svm": {
+      "auc": {
+        "diff": -0.1795,
+        "ci": [
+          -0.2179,
+          -0.1386
+        ],
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.1906,
+        "ci": [
+          -0.2291,
+          -0.1515
+        ],
+        "verdict": "clear"
+      }
+    },
+    "han": {
+      "auc": {
+        "diff": -0.2866,
+        "ci": [
+          -0.3344,
+          -0.232
+        ],
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.2748,
+        "ci": [
+          -0.3171,
+          -0.2324
+        ],
+        "verdict": "clear"
+      }
+    },
+    "minilm": {
+      "auc": {
+        "diff": -0.2505,
+        "ci": [
+          -0.2917,
+          -0.2094
+        ],
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.2756,
+        "ci": [
+          -0.3124,
+          -0.2351
+        ],
+        "verdict": "clear"
+      }
+    },
+    "minilm_blurb": {
+      "auc": {
+        "diff": -0.2407,
+        "ci": [
+          -0.2822,
+          -0.2027
+        ],
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.2991,
+        "ci": [
+          -0.3352,
+          -0.2607
+        ],
+        "verdict": "clear"
+      }
+    },
+    "minilm_blurb_shuffled": {
+      "auc": {
+        "diff": -0.2156,
+        "ci": [
+          -0.2651,
+          -0.1659
+        ],
+        "verdict": "clear"
+      },
+      "auc_d": {
+        "diff": -0.279,
+        "ci": [
+          -0.319,
+          -0.2362
+        ],
+        "verdict": "clear"
+      }
+    }
+  },
+  "llm_cost": {
+    "input_tokens": 162364,
+    "output_tokens_incl_thinking": 25601,
+    "price_in": 0.0,
+    "price_out": 0.0,
+    "usd_total": 0.0,
+    "usd_per_1000_reviews": 0.0,
+    "seconds_per_review": 15.378
+  },
+  "minilm_seconds_per_review": 0.0527
+}

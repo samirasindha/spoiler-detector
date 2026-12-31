@@ -11,7 +11,7 @@ This is the long version of the [README](README.md). It covers every phase, ever
 5. [Phase 2: a small modern model](#5-phase-2-a-small-modern-model)
 6. [Phase 3: unseen books](#6-phase-3-unseen-books)
 7. [Phase 4: giving the model the book's blurb](#7-phase-4-giving-the-model-the-books-blurb)
-8. [Phase 5: LLM comparison (built, not run)](#8-phase-5-llm-comparison-built-not-run)
+8. [Phase 5: a small model vs a local LLM](#8-phase-5-a-small-model-vs-a-local-llm)
 9. [Phase 6: results by genre](#9-phase-6-results-by-genre)
 10. [Phase 7: the Chrome extension](#10-phase-7-the-chrome-extension)
 11. [Limitations](#11-limitations)
@@ -26,7 +26,7 @@ This is the long version of the [README](README.md). It covers every phase, ever
 - Giving MiniLM the book's blurb improved within-review ranking on unseen books, and a wrong-blurb control showed the gain comes from the blurb's content.
 - No genre gap showed up (mystery vs romance, a question fixed in advance).
 - The best unseen-books model runs in a Chrome extension at 23 MB, with a dev-calibrated sensitivity slider and a parity test against Python.
-- A zero-shot Gemini comparison is built and tested with fake answers but was not run, to avoid paying for API credits.
+- On a frozen 300-review sample, a local 4B-parameter LLM (Qwen3 4B, zero-shot) scored 0.536 AUC, barely above chance. My MiniLM scored 0.787 on the same sentences and ran about 290 times faster.
 
 ## 2. The paper and the data
 
@@ -170,17 +170,33 @@ The control separates "the blurb's content helps" from "any extra text helps." B
 
 On dev, the blurb model looked better on both metrics. Dev in the book split has only 111 books, so it didn't predict the small overall drop on test.
 
-## 8. Phase 5: LLM comparison (built, not run)
+## 8. Phase 5: a small model vs a local LLM
 
-The plan was to compare a zero-shot LLM against the small fine-tuned model on accuracy, cost per 1,000 reviews, and speed. `llm_compare.py` does this:
+**Question.** Would a general-purpose LLM, with no training on this task, do better than my small fine-tuned model? This is the question everyone asks about NLP projects now.
 
-- **Sample:** a frozen sample of 300 book-split test reviews (150 with a spoiler, 150 without, seed 0). It's balanced because only about 6.5% of reviews contain a spoiler.
-- **Prompt:** the book title and the review's numbered sentences. Gemini returns a 0 to 100 score per sentence as a JSON list (structured output, temperature 0).
-- **Output:** a paired bootstrap of the LLM against every saved model on the same sentences, plus token cost and seconds per review.
+**Setup.** `llm_compare.py` uses a frozen sample of 300 book-split test reviews (150 with a spoiler, 150 without, seed 0), 5,460 sentences in all, 930 of them spoilers. The sample is balanced because only about 6.5% of reviews contain a spoiler. Every model is scored on exactly the same sentences, so the numbers compare fairly with each other but not with the full-test results.
 
-I ran it with fake answers to check the pipeline and to freeze the sample, but I didn't run it against Gemini. The dataset is for academic use only. On Gemini's free tier, inputs may be used to improve Google's products, so a fair run needs a paid key, which requires prepaying $5 to $10 in credits. A free alternative for later is a local open model through Ollama, which keeps the reviews on my computer.
+I first built this for Gemini, but a fair run needs a paid key ($5 to $10 prepaid), because free-tier inputs may be used to improve Google's products and the dataset is for academic use only. So I ran a free local model instead: Qwen3 4B through Ollama, with thinking turned off and temperature 0. It gets the book title and the review's numbered sentences, and returns a 0 to 100 spoiler score per sentence as structured JSON. After 1 of the first 5 reviews came back one score short, I fixed the answer length to the sentence count in the output schema. That change is in the contract's change log.
 
-For reference, my saved models on that 300-review sample score: MiniLM + context 0.787 AUC / 0.834 AUC(d.), MiniLM + blurb 0.777 / 0.858, HAN 0.823 / 0.834, SVM 0.716 / 0.749. The sample is balanced, so these aren't comparable to the full-test numbers.
+**Results (same 300 reviews):**
+
+| Model | AUC | AUC(d.) | Time per review (my MacBook Air) |
+|---|---|---|---|
+| Local LLM (Qwen3 4B, zero-shot) | 0.536 | 0.559 | 15.4 s |
+| SVM | 0.716 | 0.749 | |
+| HAN | 0.823 | 0.834 | |
+| MiniLM + context | 0.787 | 0.834 | 0.05 s |
+| MiniLM + blurb | 0.777 | 0.858 | |
+
+In paired bootstraps on the same reviews, every one of my models beats the LLM clearly, by 0.18 to 0.30 AUC. MiniLM's lead is 0.25 AUC [0.21, 0.29].
+
+**Why the LLM scored so low.** It answered almost every sentence with 0 (5,042 of 5,460) or 100 (355). It gave 50 or more to 13.1% of spoiler sentences and 5.9% of normal ones, so there is some signal, but it misses most spoilers. Because its scores are nearly all 0, it can hardly rank sentences, which pulls AUC toward 0.5.
+
+**What this shows.** For this task, a 22M-parameter model trained on the right data beats a 4B-parameter general model, at about 1/100 of the size and 1/290 of the time, entirely on-device. That's what makes the extension possible.
+
+**Limits.** This is one small LLM with one zero-shot prompt. Larger LLMs would very likely do better, but they don't fit on an 8 GB laptop, and a cloud LLM would cost money per review and send people's reading to a server. I didn't try other prompts on these 300 reviews, because they come from the test set.
+
+I had planned to use the LLM as a teacher, labeling extra training data for MiniLM. With a teacher this close to chance, that plan made no sense, so I dropped it.
 
 ## 9. Phase 6: results by genre
 
@@ -267,11 +283,11 @@ It is good at deaths and endings, the kind of sentence with words like "dies", "
 - **Sentence splitting.** The extension splits sentences with the browser's built-in splitter, which won't always match how the dataset was split.
 - **Quantization.** The shipped int8 model scores about 0.004 AUC lower than the full model.
 - **Goodreads markup changes.** If Goodreads changes its page structure, the selectors will need updating.
-- **No LLM comparison.** Phase 5 was built but not run.
+- **One LLM, one prompt.** The LLM comparison used a single small local model and a single zero-shot prompt.
 
 ## 12. What I'd do next
 
-- Run the LLM comparison, either with a local open model (free, private) or with Gemini on a paid key.
+- Test larger LLMs (on a bigger machine or a paid API) to find out how big a general model has to be to match a 22M fine-tuned one.
 - Run a learning curve (25%, 50%, 100% of training data, dev only) to test the data-size explanation for the HAN gap.
 - Reduce the position bias, for example by training with the sentence-position text removed, and check whether early reveals get caught more often.
 - Use the blurb in the extension, since Goodreads shows it on every book page. That costs 192 tokens per sentence instead of 128.
@@ -311,6 +327,9 @@ python paired_compare.py --split random
 python paired_compare.py --split book
 python paired_compare.py --split book --models minilm minilm_blurb minilm_blurb_shuffled --tag phase4
 python genre_breakdown.py --split book
+
+brew install ollama && brew services start ollama && ollama pull qwen3:4b
+python llm_compare.py --backend ollama --time-minilm
 
 ./setup_extension.sh
 ```

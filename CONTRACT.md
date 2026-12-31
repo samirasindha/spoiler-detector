@@ -15,3 +15,4 @@
 - Dec 21: phase 4 settings fixed before test: blurb = neighbors + title + first 80 description words, max 192 tokens; blurb_shuffled control (seeded rotation of blurbs between books). Book split, test once each.
 - Dec 22: genre_breakdown.py added. POST-TEST analysis on cached test scores; CIs resample books within genre; planned question mystery/thriller vs romance.
 - Dec 23: phase 5 fixed before running: llm_compare.py, frozen 150+150 sample of book-split test reviews (seed 0), zero-shot prompt with book title, temperature 0.
+- Dec 30: LLM comparison uses local qwen3:4b via Ollama (free). Answer length fixed to the sentence count in the output schema after 1 of the first 5 reviews came back one score short.

@@ -1,16 +1,16 @@
 """
-Spoiler Detector, phase 5: zero-shot LLM (Gemini) vs our small fine-tuned models.
+Spoiler Detector, phase 5: zero-shot LLM vs our small fine-tuned models.
 POST-TEST ANALYSIS for our models (saved test scores reused); LLM scored once
-on a fixed sample.
+on a fixed sample (results/llm_sample.json: book-split TEST, seed 0,
+150 reviews with a spoiler + 150 without). Same sentences for every model.
+LLM setup (fixed before running): book title + numbered sentences, 0 to 100
+per sentence, structured JSON, temperature 0, zero-shot. Answers cached in
+results/llm_cache_<model>.jsonl.
 
-Sample (frozen in results/llm_sample.json on first run): book-split TEST
-reviews, seed 0, 150 with a spoiler + 150 without. Same sentences for every
-model; numbers are NOT comparable to full-test results.
-LLM (fixed before running): book title + numbered sentences, 0 to 100 per
-sentence as a JSON list of integers, structured output, temperature 0,
-zero-shot. Answers cached in results/llm_cache_<model>.jsonl.
-Reported: AUC, AUC(d.), paired bootstrap LLM vs each model, tokens, cost
-(thinking billed as output), seconds per review.
+Usage
+  python llm_compare.py --backend ollama --limit 5          (timing test, free)
+  python llm_compare.py --backend ollama --time-minilm      (full run, free)
+  python llm_compare.py --dry-run                           (fake answers)
 """
 
 import argparse
@@ -69,8 +69,12 @@ def get_sample(revs, n_each):
 
 
 def parse_scores(text, n):
-    m = re.search(r"\[.*\]", text, re.S)
-    vals = json.loads(m.group(0) if m else text)
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError:
+        m = re.search(r"\[.*\]", text, re.S)
+        obj = json.loads(m.group(0))
+    vals = obj["scores"] if isinstance(obj, dict) else obj
     vals = [float(v) for v in vals]
     if len(vals) != n:
         raise ValueError(f"expected {n} scores, got {len(vals)}")
@@ -91,6 +95,25 @@ def ask_gemini(client, model, prompt, n):
     return parse_scores(resp.text, n), usage, latency
 
 
+OLLAMA_SCHEMA = {"type": "object", "required": ["scores"],
+                 "properties": {"scores": {"type": "array",
+                                           "items": {"type": "integer", "minimum": 0, "maximum": 100}}}}
+
+
+def ask_ollama(url, model, prompt, n):
+    import requests
+    t0 = time.time()
+    r = requests.post(f"{url}/api/chat", timeout=600, json={
+        "model": model, "stream": False, "think": False, "format": {**OLLAMA_SCHEMA, "properties": {"scores": {**OLLAMA_SCHEMA["properties"]["scores"], "minItems": n, "maxItems": n}}},
+        "options": {"temperature": 0, "num_ctx": 4096},
+        "messages": [{"role": "user", "content": prompt +
+                      '\n\nAnswer as JSON: {"scores": [one integer per sentence]}'}]})
+    r.raise_for_status()
+    d = r.json()
+    usage = {"in": d.get("prompt_eval_count", 0), "out": d.get("eval_count", 0), "think": 0}
+    return parse_scores(d["message"]["content"], n), usage, time.time() - t0
+
+
 def fake_answer(sents, rng):
     time.sleep(0.01)
     return ([min(100, max(0, 60 * l + rng.gauss(20, 25))) for l, _ in sents],
@@ -108,18 +131,25 @@ def per_review_auc(y, s, rid, ids):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="gemini-3.8-flash")
+    ap.add_argument("--backend", choices=["gemini", "ollama"], default="gemini")
+    ap.add_argument("--model", default=None, help="default: gemini-3.8-flash or qwen3:4b")
+    ap.add_argument("--ollama-url", default="http://localhost:11434")
     ap.add_argument("--price-in", type=float, default=0.75, help="USD per 1M input tokens")
     ap.add_argument("--price-out", type=float, default=3.75, help="USD per 1M output tokens")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--time-minilm", action="store_true")
     ap.add_argument("--n-each", type=int, default=N_EACH, help=argparse.SUPPRESS)
+    ap.add_argument("--limit", type=int, default=None, help="ask only this many new reviews (timing test)")
     args = ap.parse_args()
+    if args.model is None:
+        args.model = "qwen3:4b" if args.backend == "ollama" else "gemini-3.8-flash"
+    if args.backend == "ollama" and "--price-in" not in " ".join(__import__("sys").argv):
+        args.price_in = args.price_out = 0.0
 
     revs = load_test(SPLIT)
     sample = get_sample(revs, args.n_each)
     books = json.load(open("data/books_subset.json", encoding="utf-8"))
-    tag = "dryrun" if args.dry_run else args.model
+    tag = "dryrun" if args.dry_run else args.model.replace(":", "-").replace("/", "-")
     cache_path = Path(f"results/llm_cache_{tag}.jsonl")
     cache = {}
     if cache_path.exists():
@@ -128,12 +158,14 @@ def main():
             cache[c["review_index"]] = c
 
     client = None
-    if not args.dry_run:
+    if not args.dry_run and args.backend == "gemini":
         from google import genai
         client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     rng = random.Random(SEED)
 
     todo = [i for i in sample if i not in cache]
+    if args.limit:
+        todo = todo[:args.limit]
     print(f"Sample: {len(sample)} reviews ({len(cache)} cached, {len(todo)} to ask), model {tag}")
     failed = []
     with open(cache_path, "a") as f:
@@ -147,6 +179,8 @@ def main():
                 try:
                     if args.dry_run:
                         scores, usage, latency = fake_answer(sents, rng)
+                    elif args.backend == "ollama":
+                        scores, usage, latency = ask_ollama(args.ollama_url, args.model, prompt, len(sents))
                     else:
                         scores, usage, latency = ask_gemini(client, args.model, prompt, len(sents))
                     rec = {"review_index": i, "scores": scores, "usage": usage, "latency": latency,
@@ -160,12 +194,17 @@ def main():
             else:
                 failed.append(i)
                 if k == 1:
-                    raise SystemExit("The first review failed 3 times; stopping so nothing more is billed. "
-                                     "Check the key, billing and model name.")
+                    raise SystemExit("The first review failed 3 times; stopping. "
+                                     "Check that Ollama is running and the model name is right.")
             if k % 25 == 0:
                 print(f"  {k}/{len(todo)} done", flush=True)
 
     used = [i for i in sample if i in cache]
+    if args.limit:
+        lat = np.mean([cache[i]["latency"] for i in used])
+        print(f"Timing test: {len(used)} reviews cached, {lat:.1f} s per review on average. "
+              f"The full {len(sample)} would take about {lat * len(sample) / 60:.0f} min.")
+        return
     if failed:
         print(f"WARNING: {len(failed)} reviews failed and are left out of the comparison: {failed}")
 
@@ -226,7 +265,7 @@ def main():
                           "price_in": args.price_in, "price_out": args.price_out,
                           "usd_total": round(cost, 4), "usd_per_1000_reviews": round(cost / len(used) * 1000, 3),
                           "seconds_per_review": round(float(lat), 3)}
-    print(f"\nLLM tokens: {tin} in, {tout} out (incl. thinking). Cost ${cost:.4f} "
+    print(f"\nLLM tokens: {tin} in, {tout} out. Cost ${cost:.4f} "
           f"(${cost / len(used) * 1000:.2f} per 1,000 reviews). {lat:.2f} s per review.")
 
     if args.time_minilm and not args.dry_run:
